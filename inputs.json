@@ -1,0 +1,113 @@
+{
+  "branches": [
+    {
+      "id": "north",
+      "fan": "G",
+      "minimum": 5
+    },
+    {
+      "id": "south",
+      "fan": "G",
+      "minimum": 6
+    },
+    {
+      "id": "annex",
+      "fan": "H",
+      "minimum": 4
+    }
+  ],
+  "wire": [
+    {
+      "id": "e1",
+      "kind": "limit",
+      "branch": "north",
+      "boot": "old",
+      "seq": 2,
+      "at": 5,
+      "state": "open"
+    },
+    {
+      "id": "e2",
+      "kind": "total",
+      "fan": "G",
+      "at": 7,
+      "flow": 9
+    },
+    {
+      "id": "e3",
+      "kind": "flow",
+      "branch": "south",
+      "at": 8,
+      "flow": 6
+    },
+    {
+      "id": "e4",
+      "kind": "limit",
+      "branch": "north",
+      "boot": "new",
+      "seq": 2,
+      "at": 11,
+      "state": "closed"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j1",
+      "branch": "north",
+      "state": "started",
+      "cleanup": 3
+    },
+    {
+      "id": "j2",
+      "branch": "south",
+      "state": "asked",
+      "cleanup": 2
+    },
+    {
+      "id": "j3",
+      "branch": "annex",
+      "state": "asked",
+      "cleanup": 1
+    }
+  ],
+  "field": [
+    {
+      "id": "f1",
+      "kind": "isolated",
+      "branch": "north",
+      "at": 14
+    },
+    {
+      "id": "f2",
+      "kind": "reopened",
+      "branch": "north",
+      "at": 21
+    }
+  ],
+  "work": [
+    {
+      "id": "m1",
+      "job": "j1",
+      "kind": "loaded",
+      "branch": "north",
+      "at": 4,
+      "material": "mould-a"
+    },
+    {
+      "id": "m2",
+      "job": "j2",
+      "kind": "can-move",
+      "material": "mould-b",
+      "dest": "annex",
+      "at": 7
+    },
+    {
+      "id": "m3",
+      "job": "j1",
+      "kind": "unloaded",
+      "branch": "north",
+      "at": 17,
+      "material": "mould-a"
+    }
+  ]
+}
