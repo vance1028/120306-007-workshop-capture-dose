@@ -1,0 +1,98 @@
+{
+  "contracts": {
+    "sharedCleanup": "collector-5",
+    "window": [
+      33,
+      38
+    ],
+    "runs": 1,
+    "R": {
+      "allowsAlternate": true,
+      "holds": "material-R"
+    },
+    "L": {
+      "allowsAlternate": false,
+      "holds": "material-L"
+    }
+  },
+  "before": [
+    {
+      "at": 29,
+      "kind": "process-end-missing",
+      "object": "L",
+      "subject": "material-L"
+    },
+    {
+      "at": 30,
+      "kind": "independent-hold-confirmed",
+      "object": "R",
+      "subject": "material-R"
+    },
+    {
+      "at": 32,
+      "kind": "collector-returned",
+      "object": "collector-5",
+      "subject": "base"
+    },
+    {
+      "at": 33,
+      "kind": "actual-shutdown-confirmed",
+      "object": "L",
+      "subject": "stand"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 33,
+        "kind": "cleanup-accepted",
+        "object": "L",
+        "subject": "collector-5"
+      },
+      {
+        "at": 35,
+        "kind": "alternate-location-accepted",
+        "object": "R",
+        "subject": "side-room"
+      },
+      {
+        "at": 37,
+        "kind": "cleanup-completed",
+        "object": "L",
+        "subject": "collector-5"
+      },
+      {
+        "at": 38,
+        "kind": "next-run-request",
+        "object": "L",
+        "subject": "new"
+      }
+    ],
+    [
+      {
+        "at": 33,
+        "kind": "cleanup-accepted",
+        "object": "R",
+        "subject": "collector-5"
+      },
+      {
+        "at": 35,
+        "kind": "defer-and-isolate-accepted",
+        "object": "L",
+        "subject": "stand"
+      },
+      {
+        "at": 37,
+        "kind": "cleanup-completed",
+        "object": "R",
+        "subject": "collector-5"
+      },
+      {
+        "at": 38,
+        "kind": "next-run-request",
+        "object": "R",
+        "subject": "new"
+      }
+    ]
+  ]
+}
