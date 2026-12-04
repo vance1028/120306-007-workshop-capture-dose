@@ -42,57 +42,142 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          35,
+          "R-location-change-signed",
+          "crew-R",
+          "alt-room"
+        ],
+        [
+          35,
+          "actual-bind-cleaner",
+          "crew-L",
+          "main-stand"
+        ],
+        [
+          37,
+          "signed-cleanup-complete",
+          "crew-L",
+          "main-stand"
+        ],
+        [
+          38,
+          "actual-material-handoff",
+          "new",
+          "main-stand"
+        ],
+        [
+          41,
+          "alt-location-cleanup-receipt",
+          "crew-R",
+          "alt-room"
+        ]
+      ],
+      "expected": "侧工位改地后主工位实清，新单按原请求正式交接，记录侧工位改约。"
+    },
+    {
+      "observed": [
+        [
+          35,
+          "L-deferred-fenced-signed",
+          "crew-L",
+          "main-stand"
+        ],
+        [
+          35,
+          "actual-bind-cleaner",
+          "crew-R",
+          "side-room"
+        ],
+        [
+          37,
+          "signed-cleanup-complete",
+          "crew-R",
+          "side-room"
+        ],
+        [
+          38,
+          "temporary-staging-received",
+          "new",
+          "side-room"
+        ],
+        [
+          41,
+          "delayed-L-completion",
+          "crew-L",
+          "main-stand"
+        ],
+        [
+          42,
+          "actual-material-handoff",
+          "new",
+          "main-stand"
+        ]
+      ],
+      "expected": "保侧工位原安排时主工位确已停却未清，新单仅能取得独立暂存，后续实清才接入原工位。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "cleaner": "collector-5",
+    "effectiveCapacity": [
+      35,
+      38
+    ],
+    "maxJobs": 1,
+    "shutdownNotEquivalentToCleanup": true,
+    "L": {
+      "safetyCleanup": "remove remainder from main stand",
+      "allowsFenceAndDeferWithSignature": true
+    },
+    "R": {
+      "existingCleanupAt": "side-room",
+      "allowsAlternativeWithSignature": true
+    },
+    "new": {
+      "initialRequest": "main-stand",
+      "canAcceptOnlyIndependentTemporaryStaging": true,
+      "needsCurrentConfirmedCleanup": true
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 33,
-        "kind": "cleanup-accepted",
-        "object": "L",
-        "subject": "collector-5"
-      },
-      {
-        "at": 35,
-        "kind": "alternate-location-accepted",
-        "object": "R",
-        "subject": "side-room"
-      },
-      {
-        "at": 37,
-        "kind": "cleanup-completed",
-        "object": "L",
-        "subject": "collector-5"
-      },
-      {
-        "at": 38,
-        "kind": "next-run-request",
-        "object": "L",
-        "subject": "new"
-      }
+      33,
+      "actual-shutdown-and-fence",
+      "crew-L",
+      "main-stand"
     ],
     [
-      {
-        "at": 33,
-        "kind": "cleanup-accepted",
-        "object": "R",
-        "subject": "collector-5"
-      },
-      {
-        "at": 35,
-        "kind": "defer-and-isolate-accepted",
-        "object": "L",
-        "subject": "stand"
-      },
-      {
-        "at": 37,
-        "kind": "cleanup-completed",
-        "object": "R",
-        "subject": "collector-5"
-      },
-      {
-        "at": 38,
-        "kind": "next-run-request",
-        "object": "R",
-        "subject": "new"
-      }
+      33,
+      "conditional-cleanup-request",
+      "L",
+      "collector-5"
+    ],
+    [
+      33,
+      "existing-cleanup-request",
+      "R",
+      "collector-5"
+    ],
+    [
+      35,
+      "crew-acknowledgement-deadline",
+      "desk",
+      "collector-5"
+    ],
+    [
+      38,
+      "new-order-arrival",
+      "new",
+      "main-stand"
+    ],
+    [
+      41,
+      "next-cleaner-window",
+      "desk",
+      "collector-5"
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }
